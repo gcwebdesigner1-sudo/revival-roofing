@@ -85,6 +85,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .nav__inner{height:100%;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand svg{width:52px;height:52px;flex:0 0 auto}
+.brand__logo{height:40px;width:auto;flex:0 0 auto;display:block}
 .brand span{display:flex;flex-direction:column;font-family:var(--bebas);font-size:26px;line-height:.95;letter-spacing:.01em;color:var(--paper)}
 .brand b{font-family:var(--body);font-weight:500;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mint);margin-top:3px}
 .nav__links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:32px}
@@ -200,8 +201,8 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .story{padding:96px 0 128px}
 .story__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .story__media{position:relative;padding-bottom:0}
-.story__img{overflow:hidden;aspect-ratio:4/3}
-.story__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.story__img{overflow:hidden;aspect-ratio:4/5;max-height:640px}
+.story__img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);will-change:transform}
 .story__badge{position:absolute;right:-40px;bottom:-60px;background:var(--navy);color:var(--paper);padding:24px;width:200px}
 .story__badge strong{display:block;font-family:var(--bebas);font-weight:400;font-size:48px;line-height:1;color:var(--mint)}
 .story__badge span{display:block;margin-top:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--w60);line-height:1.5}
@@ -392,6 +393,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
   .wrap{width:calc(100% - 40px)}
   .nav__cta{display:none}
   .brand svg{width:44px;height:44px}
+  .brand__logo{height:34px}
   .brand span{font-size:22px}
   .brand b{font-size:9px}
   .hero{height:auto;min-height:100vh;min-height:100svh;padding:calc(var(--navh) + 32px) 0 48px}
@@ -447,7 +449,9 @@ section{position:relative;scroll-margin-top:var(--navh)}
   /* top bar: logo, estimate button, menu */
   .nav__inner{gap:10px}
   .brand{min-width:0}
-  .brand b{white-space:nowrap;font-size:8.5px;letter-spacing:.2em}
+  .brand b{white-space:nowrap;font-size:8.5px;letter-spacing:.1em}
+  .brand{gap:7px}
+  .brand__logo{height:26px}
   .nav__est{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:var(--r);background:var(--mint);color:var(--navy);font-weight:600;font-size:14px;box-shadow:0 0 24px rgba(102,255,217,.35)}
   .nav__burger{width:40px;height:40px}
   .nav__burger span{left:11px;right:11px}
@@ -519,9 +523,13 @@ section{position:relative;scroll-margin-top:var(--navh)}
 }
 @media (max-width:380px){
   .brand span{font-size:20px}
-  .brand b{letter-spacing:.22em}
+  .brand b{letter-spacing:.08em}
+  .brand__logo{height:24px}
   .nav__est{padding:0 12px}
   .callbar a{padding:0 14px;font-size:15px}
+}
+@media (max-width:350px){
+  .nav .brand b{display:none}
 }
 
 /* ============================================================
