@@ -603,3 +603,8 @@ section{position:relative;scroll-margin-top:var(--navh)}
   .lp__aside{grid-template-columns:1fr}
   .lp__btns .btn{flex:1 1 100%}
 }
+.lp__quote{margin:40px 0;padding:28px 32px;background:var(--navy);color:var(--paper);border-left:4px solid var(--mint)}
+.lp__quote p{font-size:18px;line-height:1.6;margin:0}
+.lp__quote footer{margin-top:14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.areas__list a{color:inherit}
+.areas__list a:hover{color:var(--mint)}
