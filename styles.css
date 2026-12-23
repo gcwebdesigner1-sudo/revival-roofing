@@ -545,3 +545,61 @@ section{position:relative;scroll-margin-top:var(--navh)}
   .marquee--rev{display:none}
   .swipe-hint .ic{animation:none}
 }
+
+/* ---------- Footer: services column ---------- */
+.foot__grid{grid-template-columns:1.5fr 1fr .9fr 1.1fr}
+.foot__svcs li{padding:4px 0;font-size:14px}
+.foot__svcs a,.foot__areas a{color:var(--w60);transition:color .3s}
+.foot__svcs a:hover,.foot__areas a:hover{color:var(--mint)}
+@media (max-width:1040px){.foot__grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- Service + city landing pages ---------- */
+.pagehead--lp h1{font-size:76px;max-width:900px}
+.pagehead--lp .lede{max-width:680px}
+.pagehead--lp .eyebrow a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.lp__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.lp-sec{padding:96px 0}
+.lp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}
+.lp__img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:40px}
+.prose{max-width:720px;font-size:17px;line-height:1.7;color:#2a3648}
+.prose h2{font-family:var(--head);font-weight:800;font-size:30px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:48px 0 14px}
+.prose > img + h2,.prose > h2:first-child{margin-top:0}
+.prose p{margin:0 0 16px}
+.prose ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px}
+.prose ul li{position:relative;padding-left:26px}
+.prose ul li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border:2px solid #1fbf98;transform:rotate(45deg)}
+.prose a{color:#0b7d63;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.prose a:hover{color:var(--ink)}
+.lp__svc li{padding-left:0 !important;display:grid;gap:2px;border-left:2px solid #66ffd9;padding:6px 0 6px 16px !important}
+.lp__svc li::before{display:none}
+.lp__svc a{text-decoration:none;color:var(--ink)}
+.lp__svc span{font-size:15px;color:var(--muted)}
+.lp__aside{position:sticky;top:calc(var(--navh) + 24px);display:grid;gap:28px}
+.lp__card{background:var(--navy);color:var(--paper);padding:28px;border:1px solid rgba(102,255,217,.3)}
+.lp__card .hero__card-kick{font-size:12px;letter-spacing:3px}
+.lp__card h2{font-family:var(--head);font-weight:700;font-size:22px;line-height:1.25;margin-top:12px}
+.lp__card p{font-size:14px;color:var(--w60);margin-top:10px;line-height:1.6}
+.lp__card .btn{margin-top:14px}
+.lp__card .btn + .btn{margin-top:10px}
+.lp__card .lp__lic{font-size:12px;margin-top:16px}
+.lp__nav h3{font-size:12px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lp__nav ul{display:grid;border-top:1px solid var(--line-l)}
+.lp__nav a{display:block;padding:10px 0;border-bottom:1px solid var(--line-l);font-size:15px;color:var(--ink);transition:color .3s,padding .3s}
+.lp__nav a:hover{color:#0b7d63;padding-left:6px}
+.lp__nav a[aria-current="page"]{color:#0b7d63;font-weight:600}
+@media (max-width:1040px){
+  .lp{grid-template-columns:1fr;gap:48px}
+  .lp__aside{position:static;grid-template-columns:1fr 1fr}
+  .lp__card{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .pagehead--lp h1{font-size:52px}
+  .lp-sec{padding:64px 0}
+  .prose{font-size:16px}
+  .prose h2{font-size:25px;margin-top:40px}
+}
+@media (max-width:600px){
+  .pagehead--lp h1{font-size:42px}
+  .lp__aside{grid-template-columns:1fr}
+  .lp__btns .btn{flex:1 1 100%}
+}
