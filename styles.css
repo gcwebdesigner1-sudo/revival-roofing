@@ -618,3 +618,5 @@ section{position:relative;scroll-margin-top:var(--navh)}
 @keyframes headIn{from{transform:translate3d(0,18px,0)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pagehead .reveal{animation:none}}
 .pagehead--lp .lede{color:var(--w70)}
+/* phones: solid hero card instead of live blur over the zooming photo (much lighter to draw) */
+@media (max-width:700px){.hero__card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,20,39,.86)}}
