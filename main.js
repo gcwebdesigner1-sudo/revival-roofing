@@ -6,11 +6,11 @@
   const TO = 'revivalroofingandexteriors@gmail.com';
 
   /* ---------- tracking ----------
-     GA_ID: paste the Google Analytics "G-XXXXXXX" id here to switch analytics on. Empty = nothing is sent to Google.
+     GA_ID: the Google Analytics measurement id. Empty = nothing is sent to Google.
      No names, phone numbers, emails or messages are ever passed to track(). */
-  const GA_ID = '';
+  const GA_ID = 'G-SBCS1JJ237';
   const optedOut = navigator.globalPrivacyControl === true;
-  if (GA_ID && !optedOut) {
+  if (GA_ID && !optedOut && /(^|\.)revivalroofingandexteriors\.com$/.test(location.hostname)) { // live site only
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('js', new Date());
