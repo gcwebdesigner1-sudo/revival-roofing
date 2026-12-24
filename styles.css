@@ -1,6 +1,9 @@
 /* ============================================================
    Revival Roofing and Exteriors
    ============================================================ */
+@font-face{font-family:"Bebas Neue";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/bebas-neue.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/inter-tight.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/public-sans.woff2) format("woff2")}
 :root{
   --deep:#050f1e;
   --navy:#0a182e;
@@ -113,7 +116,8 @@ section{position:relative;scroll-margin-top:var(--navh)}
    HERO
    ============================================================ */
 .hero{height:100vh;height:100svh;min-height:640px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--deep)}
-.hero__media{position:absolute;inset:-4% 0;z-index:-3;background:url(assets/img/b44-hero.jpg) center/cover no-repeat;transform-origin:center;animation:heroZoom 2.6s var(--out) both;will-change:transform}
+.hero__media{position:absolute;inset:-4% 0;z-index:-3;background:url(assets/img/hero-wide.webp) center/cover no-repeat;transform-origin:center;animation:heroZoom 2.6s var(--out) both;will-change:transform}
+@media (max-width:700px){.hero__media{background-image:url(assets/img/hero-phone.webp)}}
 @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 .hero__shade{position:absolute;inset:0;z-index:-2;background:
   linear-gradient(90deg,rgba(5,15,30,.82) 0%,rgba(5,15,30,.55) 45%,rgba(5,15,30,.4) 100%),
@@ -282,14 +286,14 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .foot{background:var(--deep);padding:64px 0 28px;border-top:1px solid var(--line-d)}
 .foot__grid{display:grid;grid-template-columns:1.6fr 1fr 1.15fr;gap:48px;align-items:start}
 .foot__brand p{color:var(--w60);font-size:14px;line-height:1.625;margin-top:20px;max-width:460px}
-.foot h4{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mint);margin-bottom:20px}
+.foot h3{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mint);margin-bottom:20px}
 .foot__list li{display:flex;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;color:var(--paper);word-break:break-all}
 .foot__list .ic{color:var(--mint);margin-top:2px}
 .foot__list a:hover{color:var(--mint)}
 .foot__areas{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
 .foot__areas li{padding:4px 0 4px 12px;border-left:1px solid var(--line-d);color:var(--w60);font-size:14px}
 .foot__bottom{display:flex;justify-content:space-between;gap:20px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-d);color:var(--w50);font-size:12px}
-.foot__links{display:flex;gap:24px;color:rgba(249,250,251,.4)}
+.foot__links{display:flex;gap:24px;color:var(--w70)}
 .foot__links a:hover{color:var(--paper)}
 .jj-credit{margin:18px 0 0;font-size:12px;line-height:1.4;opacity:.7;text-align:center;letter-spacing:.02em}
 .jj-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -488,7 +492,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
 
   /* swipe rows: services and home projects */
   .swipe-hint{display:flex;align-items:center;gap:8px;margin:-8px 0 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint)}
-  .light .swipe-hint{color:#0b8f74}
+  .light .swipe-hint{color:#08705b}
   .swipe-hint .ic{width:14px;height:14px;animation:nudge 1.6s ease-in-out infinite}
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
   .svc-grid,#work .feature-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -560,7 +564,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .lp__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .lp-sec{padding:96px 0}
 .lp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}
-.lp__img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:40px}
+.lp__img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:40px}
 .prose{max-width:720px;font-size:17px;line-height:1.7;color:#2a3648}
 .prose h2{font-family:var(--head);font-weight:800;font-size:30px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:48px 0 14px}
 .prose > img + h2,.prose > h2:first-child{margin-top:0}
@@ -608,3 +612,9 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .lp__quote footer{margin-top:14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
 .areas__list a{color:inherit}
 .areas__list a:hover{color:var(--mint)}
+
+/* page headings show right away instead of waiting for the script */
+.pagehead .reveal{opacity:1;transform:none;transition:none;animation:headIn .9s var(--out) both}
+@keyframes headIn{from{transform:translate3d(0,18px,0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pagehead .reveal{animation:none}}
+.pagehead--lp .lede{color:var(--w70)}
