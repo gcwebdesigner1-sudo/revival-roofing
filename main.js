@@ -5,6 +5,53 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TO = 'revivalroofingandexteriors@gmail.com';
 
+  /* ---------- tracking ----------
+     GA_ID: paste the Google Analytics "G-XXXXXXX" id here to switch analytics on. Empty = nothing is sent to Google.
+     No names, phone numbers, emails or messages are ever passed to track(). */
+  const GA_ID = '';
+  const optedOut = navigator.globalPrivacyControl === true;
+  if (GA_ID && !optedOut) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const g = document.createElement('script');
+    g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(g);
+  }
+  const page = location.pathname.replace(/^\/|\.html$/g, '') || 'home';
+  const track = (name, params) => { if (window.gtag) gtag('event', name, { page_name: page, transport_type: 'beacon', ...params }); };
+
+  // where this visit started, so every form email says what brought the person in
+  const visit = (() => {
+    const read = () => { try { return JSON.parse(sessionStorage.getItem('visit')); } catch (e) { return null; } };
+    let v = read();
+    if (!v) {
+      const q = new URLSearchParams(location.search);
+      let ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+      const clean = x => (x || '').replace(/[^\w .-]/g, '').slice(0, 40);
+      v = { from: [clean(q.get('utm_source')), clean(q.get('utm_campaign'))].filter(Boolean).join(' / ') || ref || 'direct or unknown', first: page };
+      try { sessionStorage.setItem('visit', JSON.stringify(v)); } catch (e) {}
+    }
+    return v;
+  })();
+
+  const spot = el => {
+    const hit = [['.callbar', 'phone bar'], ['.mmenu', 'mobile menu'], ['.nav', 'top nav'], ['.hero', 'hero'], ['.lp__aside', 'sidebar'], ['.pagehead', 'page heading'], ['.cta', 'bottom banner'], ['.foot', 'footer'], ['.prose', 'page text']].find(([q]) => el.closest(q));
+    return hit ? hit[1] : 'other';
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.startsWith('tel:')) track('phone_click', { click_spot: spot(a) });
+    else if (h.startsWith('mailto:')) track('email_click', { click_spot: spot(a) });
+    else if (/estimate\.html/.test(h)) track('estimate_click', { click_spot: spot(a) });
+    else if (/google\.com\/maps/.test(h)) track('google_reviews_click', { click_spot: spot(a) });
+  }, true);
+
   const yr = $('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
@@ -170,6 +217,7 @@
 
   /* ---------- FAQ: one open at a time ---------- */
   const faqs = $$('.faq details');
+  faqs.forEach(d => d.querySelector('summary').addEventListener('click', () => { if (!d.open) track('faq_open', { question: d.querySelector('summary').textContent.trim().slice(0, 90) }); }));
   faqs.forEach(d => d.addEventListener('toggle', () => {
     if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; });
     lenis && lenis.resize();
@@ -237,7 +285,7 @@
     const data = Object.fromEntries(new FormData(form));
     if (data._honey) return;
     delete data._honey;
-    Object.assign(data, extra || {});
+    Object.assign(data, extra || {}, { 'Came from': visit.from, 'First page seen': visit.first });
     const label = btn.innerHTML;
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
@@ -247,10 +295,12 @@
         body: JSON.stringify({ ...data, _subject: `${form.dataset.subject}: ${data.name}`, _template: 'table', _captcha: 'false' })
       });
       if (!res.ok) throw new Error(res.status);
+      track('generate_lead', { form_name: form.id, lead_from: visit.from, first_page: visit.first, service: (extra && extra.service) || '' });
       form.reset();
       if (onOk) onOk();
       else { note.classList.add('ok'); note.textContent = "Thanks! We'll get back to you soon."; }
     } catch (err) {
+      track('form_error', { form_name: form.id });
       const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
       window.location.href = `mailto:${TO}?subject=${encodeURIComponent(form.dataset.subject + ': ' + data.name)}&body=${encodeURIComponent(body)}`;
       note.classList.add('err');
@@ -261,6 +311,13 @@
   }
   const contactForm = $('#contactForm');
   if (contactForm) contactForm.addEventListener('submit', e => { e.preventDefault(); send(contactForm); });
+
+  /* ---------- /review: count the visit, then go on to Google ---------- */
+  const rev = $('#reviewLink');
+  if (rev) {
+    track('review_page_visit', { from: visit.from });
+    setTimeout(() => location.replace(rev.href), 900);
+  }
 
   /* ---------- estimate wizard ---------- */
   const est = $('#est');
@@ -286,6 +343,7 @@
       $$('.est__opt', s).forEach(o => o.addEventListener('click', () => {
         $$('.est__opt', s).forEach(x => x.classList.toggle('is-on', x === o));
         answers[key] = o.textContent.trim();
+        track('estimate_step', { step_done: step, choice: answers[key] });
         setTimeout(() => show(step + 1), 220);
       }));
       const skip = $('.est__skip', s);

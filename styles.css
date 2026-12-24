@@ -330,6 +330,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .form label{display:block;font-size:14px;font-weight:600;margin-bottom:20px}
 .form input,.form textarea,.form select{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line-d);border-radius:var(--r);background:rgba(5,15,30,.5);font:400 15px var(--body);color:var(--paper);transition:border-color .3s,box-shadow .3s}
 .form textarea{resize:vertical;min-height:110px}
+.form option{background:#0a1a2f;color:#f9fafb}
 .form input::placeholder,.form textarea::placeholder{color:rgba(249,250,251,.3)}
 .form input:focus,.form textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(102,255,217,.12)}
 .form .is-bad{border-color:#ff7a7a}
