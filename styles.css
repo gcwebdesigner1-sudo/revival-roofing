@@ -179,10 +179,9 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .center{text-align:center;margin-top:48px}
 
 /* ---------- before/after ---------- */
-.ba__frame{position:relative;overflow:hidden;aspect-ratio:16/10;border:1px solid rgba(102,255,217,.35);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba__frame{position:relative;overflow:hidden;aspect-ratio:1029/378;border:1px solid rgba(102,255,217,.35);user-select:none;touch-action:pan-y;cursor:ew-resize}
 .ba__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba__before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0);will-change:clip-path}
-.ba__before .ba__img{filter:grayscale(1) contrast(1.05)}
 .ba__handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:var(--mint);pointer-events:none}
 .ba__handle span{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--mint);color:var(--navy);display:grid;place-items:center;box-shadow:0 0 30px rgba(102,255,217,.5)}
 .ba__handle .ic{width:20px;height:20px}
@@ -306,12 +305,12 @@ section{position:relative;scroll-margin-top:var(--navh)}
    ============================================================ */
 .pagehead{background:var(--navy);padding:calc(var(--navh) + 96px) 0 96px;overflow:hidden}
 .pagehead h1{font-family:var(--bebas);font-weight:400;font-size:96px;line-height:1;letter-spacing:-.01em}
-.pagehead .lede{max-width:576px}
+.pagehead .lede{max-width:576px;color:var(--w70)}
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
 .filters button{height:44px;padding:0 20px;border:1px solid var(--line-l);background:#fff;font-size:14px;color:var(--ink);border-radius:var(--r);transition:border-color .3s,background-color .3s,color .3s}
 .filters button:hover{border-color:var(--navy)}
 .filters button.is-on{background:var(--navy);color:var(--mint);border-color:var(--navy)}
-.feature-grid .feature__meta{color:var(--w60)}
+.feature-grid .feature h3{color:var(--paper)}
 .ctabox{margin-top:96px;background:var(--navy);color:var(--paper);padding:64px 32px;text-align:center}
 .ctabox h2{font-family:var(--head);font-weight:800;font-size:36px;letter-spacing:-.02em}
 .ctabox p{color:var(--w60);margin-top:12px}
@@ -440,7 +439,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
   .steps{grid-template-columns:1fr}
   .step{padding:24px}
   .step h3{margin-top:16px}
-  .ba__frame{aspect-ratio:4/3.4}
+  .ba__frame{aspect-ratio:4/2.6}
   .areas__list{grid-template-columns:1fr 1fr}
   .feature__body{padding:22px}
   .feature h3{font-size:24px}
