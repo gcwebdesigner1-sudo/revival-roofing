@@ -127,6 +127,9 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .hero__kicker{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--mint);margin-bottom:24px;opacity:0;animation:fadeUp 1.2s var(--out) .2s forwards}
 .hero__kicker::before{content:"";width:40px;height:1px;background:var(--mint)}
 .hero__name{font-family:var(--bebas);font-weight:400;font-size:128px;line-height:1;letter-spacing:-.0025em;text-transform:uppercase;color:var(--paper)}
+.hero__name{display:block}
+.svc-also{margin-top:28px;text-align:center;font-size:16px}
+.svc-also a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hero__mask{display:block;overflow:hidden;width:max-content}
 .hero__mask--indent{margin-left:198px}
 .hero__word{display:inline-block;transform:translate3d(0,105%,0);animation:rise 1.4s var(--out) .15s forwards}
