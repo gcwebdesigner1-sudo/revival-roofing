@@ -649,3 +649,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
   .foot__list .ic{margin-top:0}
   .hero__kicker,.trust,.stat>span,.story__nums span,.feature__tag,.feature__num,.rv small,.cdetails small{font-size:12px}
 }
+
+/* six menu links: drop the phone number on small laptops so nothing overlaps */
+@media (min-width:1041px) and (max-width:1260px){.nav__phone{display:none}.nav__links{gap:20px;left:56%}}
+.lp__img[src*="/nate-"]{object-position:50% 12%}
