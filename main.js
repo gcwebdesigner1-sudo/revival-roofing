@@ -72,7 +72,7 @@
     const href = a.getAttribute('href');
     let hash = null;
     if (href.startsWith('#') && href.length > 1) hash = href;
-    else if (href.startsWith('index.html#') && $('#services')) hash = href.slice(10);
+    else if (href.startsWith('/#') && $('#services')) hash = href.slice(1);
     if (hash && $(hash)) { e.preventDefault(); closeMenu(); goTo(hash); history.replaceState(null, '', hash); }
   });
   if (location.hash && $(location.hash)) setTimeout(() => goTo(location.hash), 300);
